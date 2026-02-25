@@ -1,0 +1,17 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.json",
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "outDir": "dist",
+    "types": ["element-plus/global"],
+    "strict": false,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "jsx": "preserve",
+    "allowJs": true,
+    "jsxImportSource": "vue"
+  }
+}

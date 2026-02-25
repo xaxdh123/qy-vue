@@ -1,0 +1,303 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+      "^u--(.*)": "uview-plus/components/u-$1/u-$1.vue",
+      "^up-(.*)": "uview-plus/components/u-$1/u-$1.vue",
+      "^u-([^-].*)": "uview-plus/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationStyle": "custom",
+        "onReachBottomDistance": 50
+      }
+    },
+    {
+      "path": "pages/prodList/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "商品列表",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/prodDetail/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/user/index",
+      "style": {
+        "navigationBarTitleText": "个人中心",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/address/index",
+      "style": {
+        "navigationBarTitleText": "收货地址",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+
+    {
+      "path": "pages/orderList/index",
+      "style": {
+        "navigationBarTitleText": "我的订单",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/placeOrder/index",
+      "style": {
+        "navigationBarTitleText": "确认订单",
+        "navigationStyle": "default",
+        "backgroundColor": "#f7f7f7",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/payOrder/index",
+      "style": {
+        "navigationBarTitleText": "支付订单",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/prodList2/index",
+      "style": {
+        "navigationBarTitleText": "搭配购买",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "enablePullDownRefresh": true,
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/afterSale/index",
+      "style": {
+        "navigationBarTitleText": "申请售后",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/orderDetail/index",
+      "style": {
+        "navigationBarTitleText": "订单详情",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/afterDetail/index",
+      "style": {
+        "navigationBarTitleText": "售后详情",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/editUserInfo/index",
+      "style": {
+        "navigationBarTitleText": "编辑信息",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/supplement/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/refund/index",
+      "style": {
+        "navigationBarTitleText": "退货详情",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/topUp/index",
+      "style": {
+        "navigationBarTitleText": "充值",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/myLoose/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/bill/index",
+      "style": {
+        "navigationBarTitleText": "账单",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/payword/index",
+      "style": {
+        "navigationBarTitleText": "支付密码",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+
+    {
+      "path": "pages/center/index",
+      "style": {
+        "navigationBarTitleText": "loading",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/rememberPassword/index",
+      "style": {
+        "navigationBarTitleText": "修改支付密码",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/verifyWay/index",
+      "style": {
+        "navigationBarTitleText": "修改支付密码",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/shortMessage/index",
+      "style": {
+        "navigationBarTitleText": "修改支付密码",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/oldPassword/index",
+      "style": {
+        "navigationBarTitleText": "修改支付密码",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/vipData/index",
+      "style": {
+        "navigationBarTitleText": "会员详情",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    },
+    {
+      "path": "pages/userAgreement/index",
+      "style": {
+        "navigationBarTitleText": "用户协议",
+        "navigationStyle": "default",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f7f7f7"
+      }
+    }
+  ],
+
+  "subpackages": [
+    {
+      "root": "pages2",
+      "pages": [
+        {
+          "path": "editAdress/index",
+          "style": {
+            "navigationBarTitleText": "新增收货地址",
+            "navigationStyle": "default",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "backgroundColor": "#f7f7f7"
+          }
+        }
+      ]
+    }
+  ],
+  "tabBar": {
+    "color": "#D5D5D5",
+    "selectedColor": "#D5D5D5",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/prodList/index",
+        "text": "商品列表"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "个人中心"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "uni-app": {
+    "scripts": {
+      "custom-platform": {
+        "title": "微信小程序",
+        "browser": "hbuilderx",
+        "env": {
+          "UNI_PLATFORM": "mp-weixin"
+        },
+        "define": {
+          "CUSTOM-CONST": true
+        }
+      }
+    }
+  }
+}

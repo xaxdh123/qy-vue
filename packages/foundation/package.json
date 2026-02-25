@@ -1,0 +1,26 @@
+{
+  "name": "ruoyi",
+  "version": "3.8.4",
+  "description": "若依管理系统",
+  "author": "若依",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --debug",
+    "file-upload": "npx ts-node --project ../../tsconfig.node.json ./build/file-upload/index.ts --module-name-first-tag",
+    "analyzer": "npx vite-bundle-visualizer",
+    "build:prod": "vite build && npm run file-upload",
+    "build": "vite build",
+    "build:stage": "vite build --mode staging",
+    "build:api": "npx ts-node --project ../../tsconfig.node.json ./build/api-build/index.ts --module-name-first-tag",
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.vue --ignore-path .gitignore --fix src"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/y_project/RuoYi-Vue.git"
+  },
+  "dependencies": {
+    "@vueup/vue-quill": "^1.2.0",
+    "quill": "^2.0.3"
+  }
+}

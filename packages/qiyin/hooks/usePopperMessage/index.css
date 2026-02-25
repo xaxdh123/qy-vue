@@ -1,0 +1,13 @@
+.qiyin__msg {
+  animation: qiyinCol__msg-slide-in 0.2s ease-out forwards;
+}
+
+@keyframes qiyinCol__msg-slide-in {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(-24px);
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "qyerp",
+  "version": "1.0.0",
+  "description": "起印erp系统",
+  "author": "qy",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --debug",
+    "file-upload": "npx ts-node --project ../../tsconfig.node.json ./build/file-upload/index.ts --module-name-first-tag",
+    "analyzer": "npx vite-bundle-visualizer",
+    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build",
+    "build:prod": "vite build && npm run file-upload",
+    "build:stage": "vite build --mode staging",
+    "build:api": "npx ts-node --project ../../tsconfig.node.json ./build/api-build/index.ts --module-name-first-tag",
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.vue --ignore-path .gitignore --fix src"
+  },
+  "dependencies": {
+    "@qiyinlib/ludan": "workspace:*",
+    "@vueup/vue-quill": "^1.2.0",
+    "@wecom/jssdk": "^1.4.5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "types": ["node"],
+    "module": "CommonJS",
+    "paths": {
+      "@qiyin/*": ["./packages/qiyin/*"]
+    }
+  },
+  "include": ["./packages/qiyin/**/*"],
+  "exclude": ["node_modules", "dist"],
+  "ts-node": {
+    "require": ["tsconfig-paths/register"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "outDir": "./",
+    "module": "ESNext",
+    "allowJs": true,
+    "paths": {
+      "@qiyin/*": ["./*"],
+      "@/*": ["./"]
+    }
+  },
+  "include": ["./**/*"],
+  "exclude": ["node_modules", "dist"]
+}

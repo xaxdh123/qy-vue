@@ -1,0 +1,1001 @@
+<template>
+  <div
+    class="relative"
+    :style="{
+      '--el-border-color-light': '#f4f7ff'
+    }"
+  >
+    <!-- 标签区 -->
+    <el-tabs
+      v-if="forms.length"
+      v-model="active"
+      type="card"
+      @tab-click="tabClick"
+      class="relative overflow-hidden [&_.el-tabs\_\_nav-wrap]:z-[500] [&_.el-tabs\_\_header]:!mb-0 [&_.el-tabs\_\_header]:!pl-64 [&_.el-tabs\_\_header]:!pr-44 [&_.el-tabs\_\_item.is-active]:bg-[#f4f7ff]"
+    >
+      <span v-for="(form, index) in forms">
+        <el-tab-pane
+          v-if="!form.parentIndex"
+          :name="form.index"
+          :key="form.index"
+          :style="{
+            '--el-tabs-header-height': 'auto'
+          }"
+        >
+          <template #label>
+            <div class="flex items-center space-x-1" :key="renderKey">
+              <div class="flex flex-col">
+                <div
+                  class="text-center !text-xs"
+                  v-if="form.status"
+                  :style="{
+                    color: statusMapping[form.status].color
+                  }"
+                >
+                  {{ statusMapping[form.status].label }}
+                </div>
+                <div class="flex items-center justify-center relative">
+                  <span>{{ form.form.finishedProductName?? '未命名' }}</span>
+
+                  <el-dropdown trigger="click">
+                    <div
+                      class="ml-1 h-[20px] cursor-pointer p-0.5 flex items-center justify-center hover:text-blue-400"
+                    >
+                      <el-icon :size="14">
+                        <MoreFilled />
+                      </el-icon>
+                    </div>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <el-dropdown-item
+                          @click="copyHandle(form)"
+                          v-if="!form.children.length"
+                          >复制</el-dropdown-item
+                        >
+                        <el-dropdown-item
+                          v-if="forms.length !== 1 && !form.children.length"
+                          @click="removeHandle(form.index)"
+                          >删除</el-dropdown-item
+                        >
+                        <el-dropdown-item
+                          @click="mergeHandle(form, 1)"
+                          v-if="!form.children.length"
+                          >合并</el-dropdown-item
+                        >
+                        <el-dropdown-item
+                          @click="mergeHandle(form, 2)"
+                          v-if="form.children.length"
+                          >编辑组合</el-dropdown-item
+                        >
+                        <el-dropdown-item
+                          @click="deleteHandle(form)"
+                          v-if="form.children.length"
+                          >删除组合</el-dropdown-item
+                        >
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
+              </div>
+            </div>
+          </template>
+        </el-tab-pane>
+      </span>
+    </el-tabs>
+    <!-- 内容区 -->
+    <div>
+      <el-tabs
+        v-if="forms.length"
+        v-model="activeTab"
+        class="[&_.el-tabs\_\_header]:hidden"
+      >
+        <el-tab-pane
+          v-for="(form, index) in forms"
+          :name="form.index"
+          :key="form.index"
+          :style="{
+            '--el-tabs-header-height': '0'
+          }"
+        >
+            <div class="flex ml-[230px] pt-2 absolute top-[8px] left-[110px] z-[555]" v-if="navObj.children.length">
+              <div class="flex items-end">
+                <el-button 
+                 size="large"
+                 class="w-[80px]"
+                 @click="changeTab(2)"
+                 > 
+                  切换({{navObj.navIndex}}/{{ navObj.children.length }})
+                </el-button>
+              </div>
+            </div>
+            <create-form
+              :childrenArray="form.children"
+              :parentIndex="form.parentIndex"
+              :key="form.index"
+              :form-status="form.status == 'success1'?'warning' : form.status"
+              :msg="form.msg"
+              :show="isShow"
+              :index="form.index"
+              :tabIndex="form.index"
+              :cates="cates"
+              :defaultQuoteOrderCode="form.quoteOrderCode"
+              :quoteData="form?.quoteData"
+              :defaultData="form?.defaultData"
+              :order-detail="props.orderDetail"
+              :copyOrigin="form.copyOrigin ? form.copyOrigin : { id: 1 }"
+              :searchValue="form.tapsItem ? form.tapsItem : ''"
+              @set-prod="handleSetProduct"
+              @set-select="handleSetSelect"
+              @updateStatus="changeStatus"
+              @clearCopy="clearHandle"
+              @clearQuoteData="clearQuoteData"
+              :ref="
+                (el) => {
+                  createFormRef[form.index] = el
+                }
+              "
+            />
+          <!-- </div> -->
+        </el-tab-pane>
+      </el-tabs>
+    </div>
+    <div class="absolute top-0 right-0 z-0 w-full">
+      <div class="flex justify-between">
+        <div class="flex">
+          <el-button
+            class="h-10 rounded-b-none"
+            type="primary"
+            @click="handleAddForm"
+            >新建</el-button
+          >
+          <el-input
+           class="!w-[180px] ml-2"
+           v-model="quoteOrderCode"
+           @keydown.enter.prevent="huoquQuote"
+           placeholder="填写报价单,回车搜索"
+           >
+          </el-input>
+        </div>
+        <div class="flex items-center">
+          <span
+            class="cursor-pointer text-blue-500 text-sm font-bold underline mr-4"
+            @click="handleSelectDelivery"
+            >选择配货单</span
+          >
+          <el-button class="h-10 rounded-b-none" @click="perview('')"
+            >预览</el-button
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup lang="jsx">
+import { Close } from '@element-plus/icons-vue'
+import createForm from './form.vue'
+import allocation from './allocation.vue'
+import selectProduct from './selectProduct.vue'
+import { RequestAPI } from '@/api/__generated__'
+import { uniqueId, cloneDeep, pull, without } from 'lodash-es'
+import to from 'await-to-js'
+import { ElAlert, ElButton, ElFormItem, ElInput, ElMessage } from 'element-plus'
+import { nextTick, onMounted, inject, computed } from 'vue'
+import { useToggle } from '@vueuse/core'
+import ProdTable from '@/components/prodPreview'
+import { useCreateInstance, useCol } from '@qiyin/hooks'
+import qyDialog from '@qiyin/components/qyDialog'
+import { emitter } from '../mitt'
+import { PARAMS_LABEL } from '@qiyin/components/productPreview/constants'
+const forms = ref([{
+  index: 0,
+    tapsItem: '',
+    form: {
+      finishedProductName: ''
+    },
+    product: null,
+    presetProductName: '',
+    quoteOrderCode: '',
+    autoProduction: '',
+    defaultData: {},
+    select: {},
+    children: []
+}])
+const props = defineProps(['orderDetail'])
+const active = ref(0)
+const pingbangIndex = ref(0)
+const activeSub = ref(0)
+const cates = ref([])
+const quoteOrderCode = ref('')
+const createFormRef = ref([])
+const allocationRef = ref(null)
+const [renderKey, toggle] = useToggle()
+const createInstance = useCreateInstance()
+const statusMapping = {
+  warning: {
+    color: '#e6a23c',
+    label: '提醒'
+  },
+  error: {
+    color: '#f56c6c',
+    label: '数据有误'
+  },
+  success: {
+    color: '#67c23a',
+    label: '提交成功'
+  },
+  success1: {
+    color: '#E6A23C',
+    label: '数据准确'
+  }
+}
+const orderForm = ref({})
+
+const isShow = ref(false)
+const activeTab = computed(() => {
+  if(forms.value.find((itemF) => itemF.index == active.value)) {
+    return forms.value.find((itemF) => itemF.index == active.value).children.length
+      ? activeSub.value
+      : active.value
+  }
+})
+function clearHandle() {
+  console.log(forms.value, active.value)
+  forms.value.map(item => {
+    if(item.index == active.value) item.copyOrigin = ''
+  })
+}
+function clearQuoteData(findex) {
+  // 清空指定表单项的quoteData和quoteOrderCode
+  const targetIndex = forms.value.findIndex((item) => item.index == findex)
+  console.log('触发了clearQuoteData', targetIndex)
+  // console.log({ targetIndex })
+  if (targetIndex > -1) {
+    forms.value[targetIndex].quoteData = ''
+    forms.value[targetIndex].quoteOrderCode = ''
+    forms.value[targetIndex].costCostAmount = ''
+    forms.value[targetIndex].amountImg = ''
+    forms.value[targetIndex].freight = ''
+    forms.value[targetIndex].status = ''
+    forms.value[targetIndex].msg = ''
+    forms.value[targetIndex].defaultData = {}
+    // forms.value[targetIndex].form.finishedProductName = ''
+    // forms.value[targetIndex].finishedProductName = ''
+    // forms.value[targetIndex].defaultData = ''
+  }
+}
+function clearFormsCodeNull() {
+  // 检查是否存在任何没有 finishedProductCode 的表单项
+  if (
+    forms.value.some((item) => !item?.form?.finishedProductCode) &&
+    forms.value.length > 1
+  ) {
+    // 过滤掉 finishedProductCode 为空的数据，只保留有值的
+    let x = forms.value.filter(
+      (itemF) =>
+        itemF?.form?.finishedProductCode ||
+        itemF?.S3Data ||
+        itemF.children.length ||
+        itemF.quoteData
+    )
+    forms.value = x
+    active.value = x[0].index
+    if(x[0].children.length) {
+      activeSub.value = x[0].children[0]
+    }
+  }
+}
+async function huoquQuote() {
+  let currentQuoteOrderCode = JSON.parse(JSON.stringify(quoteOrderCode.value))
+  
+  const match = currentQuoteOrderCode.match(/(BJ\d{8}.{4})/)
+  currentQuoteOrderCode = match && match[1] ? match[1] : ''
+  console.log({ currentQuoteOrderCode })
+  //  进行 新的 组合 报价 请求
+  if (!currentQuoteOrderCode) {
+    return
+  }
+  const [err, res] = await to(
+    RequestAPI.getQuoteProdSnapshot({
+      quoteOrderCode: currentQuoteOrderCode
+    })
+  )
+  const backupHtml = '<p>' + currentQuoteOrderCode.replace(/\s+/g, '</ br>') + '</p>'
+  emitter.emit('designCover', { content: backupHtml, add: true })
+  console.log('报价单 信息：', res)
+  let parentIndex = uniqueId()
+  
+  let index = forms.value.findIndex(itemf => itemf.index == activeTab.value)
+  if (!err && res && res.data.length) {
+    let formData = []
+    if(res.data.length > 1) {
+      res.data.map((itemR, indexR) => {
+        formData.push({
+          index: uniqueId() + indexR * 1000,
+          tapsItem: '',
+          form: {
+            finishedProductName: ''
+          },
+          product: null,
+          presetProductName: '',
+          // quoteOrderCode: {
+          //   quoteOrderCode: quoteOrderCode.value
+          // },
+          quoteOrderCode: currentQuoteOrderCode,
+          autoProduction: '',
+          defaultData: {
+            product: JSON.stringify(itemR)
+          },
+          select: {},
+          children: [],
+          parentIndex: 0,
+          quoteData: itemR
+        })
+      })
+      //quoteOrderCode.value
+      forms.value.push({
+        index: parentIndex,
+        tapsItem: '',
+        form: {},
+        product: null,
+        presetProductName: '',
+        form: {
+          finishedProductName: ''
+        },
+        costCostAmount: '',
+        autoProduction: '',
+        quoteOrderCode: currentQuoteOrderCode,
+        defaultData: {},
+        select: {},
+        children: formData.map(item => item.index),
+        parentIndex: 0,
+        quoteData: ''
+      })
+      formData.forEach(itemS => {
+        itemS.parentIndex = forms.value[forms.value.length - 1].index
+      })
+      forms.value = [...forms.value, ...formData]
+      
+      // activeSub.value = formData[0]?.index
+      nextTick(() => {
+        setProName( forms.value.findIndex(itemF => itemF.index === parentIndex), currentQuoteOrderCode)
+      })
+    } else if(res.data.length == 1) {
+      res.data.map((itemR1, indexR1) => {
+        forms.value.push({
+          index: parentIndex,
+          tapsItem: '',
+          form: {
+            finishedProductName: ''
+          },
+          product: null,
+          presetProductName: '',
+          quoteOrderCode: currentQuoteOrderCode,
+          autoProduction: '',
+          defaultData: {
+            product: JSON.stringify(itemR1)
+          },
+          select: {},
+          children: [],
+          parentIndex: 0,
+          quoteData: itemR1
+        })
+        console.log('213', forms.value, currentQuoteOrderCode)
+        nextTick(() => {
+          setProName( forms.value.findIndex(itemF => itemF.index === parentIndex), currentQuoteOrderCode)
+        })
+      })
+    }
+    
+  } else {
+    if(!res.data.length) {
+      ElMessage.warning('此报价单无产品信息')
+    } else {
+
+      ElMessage.warning('报价单查询失败')
+    }
+    // let findIndex = forms.value.findIndex((formsItem) => formsItem.index === active.value)
+    // forms.value[findIndex].form = {}
+    // createFormRef.value[active.value]?.clearProduct()
+  
+    // console.log('当前现在index:', active.value, createFormRef.value[active.value])
+    // return
+  }
+  // quote/getQuoteOrderSimpleDetail
+  const [err1, res1] = await to(
+    RequestAPI.getQuoteOrderSimpleDetail({
+      quoteOrderCode: currentQuoteOrderCode
+    })
+  )
+  if(!err1) {
+    const d = res1.data
+    if (d?.quoteOrderSummary) {
+      ElMessage(d.quoteOrderSummary)
+      emitter.emit('designCover', { content: d.quoteOrderSummary.replace(/\n/g, '<br/>'), add: true })
+    }
+    let findex = forms.value.findIndex(itemF => itemF.index == parentIndex)
+    if(findex > -1) {
+      forms.value[findex].costCostAmount = res1.data.costPrice 
+      forms.value[findex].freight = res1.data.freight
+    } else {
+      forms.value[index].costCostAmount = res1.data.costPrice 
+      forms.value[index].freight = res1.data.freight
+    }
+  }
+  if(!err1 && res1.data?.expressName) {
+    ElMessageBox({
+      title: '此报价单有物流信息，是否使用？',
+      showCancelButton: true,
+      confirmButtonText: '使用物流',
+      cancelButtonText: '不使用',
+      message: '是否使用物流:' + res1.data.expressName
+    }).then(({  }) => {
+      // ElMessage({
+      //   type: 'success',
+      //   message: ``,
+      // })
+      emitter.emit('quoteExpressName', res1.data.expressName)
+    })
+    .catch(() => {
+      ElMessage({
+        type: 'info',
+        message: ' canceled',
+      })
+    })
+  }
+  quoteOrderCode.value = ''
+  clearFormsCodeNull()
+}
+
+onMounted(() => {
+  nextTick(() => {
+    /**
+     * tab-pane label不更新 强制刷新（疑似bug
+     */
+    toggle()
+    // handleAddForm()
+  })
+  emitter.on('transform', ({products}) => {
+    let array = []
+    if(products.length) {
+      let objIndex = {}
+      products.map(item => {
+        let newIndex = uniqueId()
+        objIndex[item.index] = newIndex
+        array.push({
+          index: newIndex,
+          tapsItem: '',
+          form: item.form,
+          product: null,
+          presetProductName: '',
+          quoteOrderCode: item.quoteOrderCode,
+          autoProduction: '',
+          select: {},
+          children: item.children,
+          parentIndex: item.parentIndex,
+          costCostAmount: item.costCostAmount,
+          freight: item.freight,
+          defaultData: item.defaultData,
+          status: item.status
+        })
+      })
+      array.forEach(itemA => {
+        itemA.parentIndex = objIndex[itemA.parentIndex]
+        if(itemA.children.length) {
+          itemA.children = itemA.children.map(itemC => objIndex[itemC] ?? itemC)
+        }
+      })
+      forms.value = Object.assign([], cloneDeep(array))
+      if(forms.value[0].children.length) {
+        active.value = forms.value[0].children[0]
+      } else {
+        active.value = forms.value[0].index
+      }
+      nextTick(() => {
+        array.map((itemA, itemIndex) => {
+          setProName(itemIndex, itemA.form.finishedProductName)
+        })
+      })
+    }
+  })
+})
+
+defineExpose({
+  async validate() {
+    let result = []
+    createFormRef.value.map((item) => {
+      if (item) result.push(item.validate())
+    })
+    let back = await Promise.all(result)
+    let valid = true
+    forms.value.forEach((form, index) => {
+      if ( form.children.length || form.status === 'success') return
+      // if (!form.form.finishedProductName) {
+      //   ElMessage.error('所有货品都要有货品名称')
+      //   setTabStatus(index, 'warning', '必须输入货品名称')
+      //   valid = false
+      // } else
+      // if(form.children.length)
+      if (!form?.productRef?.() && (!form?.children?.length)) {
+        console.log('未选择货品错误参数:', form )
+        ElMessage.error('请先选择货品')
+        setTabStatus(index, 'warning', '请先选择货品')
+        valid = false
+      } else {
+        Reflect.deleteProperty(form, 'status')
+        Reflect.deleteProperty(form, 'msg')
+      }
+    })
+
+    return valid
+  },
+  getData() {
+    // flowSplice 标志
+    return forms.value.map((form) => {
+      // if(form.status != 'success') return
+      // form.flowSplice  = form.parentIndex ? 
+      //  forms.value?.find(itemF => itemF.index == form.parentIndex)?.form.finishedProductName
+      //  : ''
+      return {
+        index: form.index,
+        ...form.form,
+        status: form.status,
+        presetProductName: form.presetProductName,
+        quoteOrderCode: form.quoteOrderCode || form.defaultData.quoteOrderCode,
+        autoProduction: form.autoProduction,
+        freight: form.freight,
+        costCostAmount: form.costCostAmount,
+        product:
+          form.productRef?.()?.getForm({ removeProperty: ['__parent'] }) ?? [],
+        repeatedFlowOrderNo: form?.select?.flowProduceNo,
+        // flowSplice: form.flowSplice,
+        children: form.children,
+        parentIndex: form.parentIndex,
+        amountImg: form?.amountImg
+      }
+    })
+  },
+  setTabStatus,
+  setTabIndexStatus,
+  setProName,
+  getFormsData: () => forms.value,
+  perview: (comfirm) => perview(comfirm)
+})
+
+emitter.on('get-order-form', (form) => (orderForm.value = form))
+emitter.on('mark', (data) => {
+  isShow.value = data
+})
+
+emitter.on('designProdcut', (data) => {
+  forms.value.forEach((val, index) => {
+    if (val.index === active.value) {
+      console.log('designProdcut', index)
+      forms.value[index].defaultData = data.data  
+      // 这里赋值偶然有效、偶然无效，原因可能是被子组件或 watch 等其它响应式流程覆盖，
+      // 建议彻底检查 data.data 字段的数据流和 forms 的响应式引用
+      // 临时优化：增加 trigger 更新机制，确保响应式更新
+      forms.value[index].quoteOrderCode = data?.data?.quoteOrderCode ?? ''
+      forms.value[index].costCostAmount = +data?.data?.costCostAmount / 100 
+      forms.value[index].freight = +data?.data?.erpFlowExpressFee / 100
+      forms.value[index].select = data.select || {}
+      forms.value[index].amountImg = data?.data?.amountImg
+
+      // 强制触发视图刷新，避免响应式失效
+      forms.value = [...forms.value]
+      console.log('forms.value', forms.value)
+      emitter.emit('ProdcutForms', forms.value)
+      emitter.emit('clearAutoProduction')
+    }
+  })
+  //  这里进行清除  提交状态
+  setTabIndexStatus(active.value, '', '')
+  
+})
+function tabClick(e) {
+  let formData = cloneDeep(forms.value)
+  formData.map((itemF) => {
+    if (itemF.index == e.props.name) {
+      activeSub.value = itemF.children.length ? itemF.children[0] : -1
+      console.log('activeSub.value ', activeSub.value)
+    }
+  })
+}
+//  type  1  上一个 2 下一个
+function changeTab(type) {
+  console.log(111, navObj.value)
+  let index
+  if(type == 1) {
+      index =  navObj.value.navIndex == 1? navObj.value.children.length : navObj.value.navIndex - 1
+  } else {
+    index =  navObj.value.navIndex == navObj.value.children.length? 1 : navObj.value.navIndex + 1
+  }
+  activeSub.value = navObj.value.children[index - 1]
+}
+// 删除 组合
+function deleteHandle(item) {
+  dismantleHandle(item)
+}
+//  type 1 进行合并  2  编辑
+function mergeHandle(item , type) {
+  const numberArr = ['一','二','三','四','五','六','七','八']
+  const name = ref()
+  let singleData = forms.value.filter(
+    (itemS) => {
+      return (itemS.children.length == 0 && !itemS.parentIndex && itemS.status != 'success') || itemS.parentIndex == item.index
+    }
+  )
+  let oldArr = cloneDeep(item)
+  let mergeData = ref(singleData)
+  mergeData.value.forEach(itemM => {
+    let arr = itemM.presetProductName.split('-')
+    let product = arr[arr.length - 2]
+    itemM.productName = product
+  })
+  //  此处弹窗 --- 列表 数据
+  const { cols } = useCol([
+    {
+      type: 'selection'
+    },
+    {
+      label: '货品名称',
+      prop: 'form.finishedProductName'
+    },
+
+    {
+      label: '货品分类',
+      prop: 'form.productCateCode'
+    },
+    {
+      label: '系统货品',
+      prop: 'productName'
+    }
+  ])
+  //  初始化 选中 值
+  let selects = ref()
+  //  初始化 组合 名称
+  const tableRef = ref(null)
+  let filter = []
+  //  进行  合并 操作
+  const { destroy } = createInstance(
+    <qyDialog
+      title="合并"
+      width=""
+      confirmProps={computed(() => ({}))}
+      onCancel={() => destroy()}
+      onConfirm={async () => {
+        pingbangIndex.value ++
+        if(!selects.value.length) {
+          console.log(1, selects.value)
+          dismantleHandle(oldArr, destroy)
+          return 
+        }
+        //  全部 选择 值
+        let merge = mergeData.value
+        let newItemIndex = uniqueId()
+        let parentIndex = item.children.length > 0 ? item.index : newItemIndex
+        let result = []
+
+        if (item.children.length > 0) {
+          forms.value.forEach((itemF) => {
+            if (itemF.index == item.index) {
+              itemF.children = selects.value
+              itemF.form.finishedProductName = name.value
+            }
+          })
+          
+        } else {
+          forms.value.push({
+            index: newItemIndex,
+            tapsItem: '',
+            form: {
+              finishedProductName: name.value
+            },
+            product: null,
+            presetProductName: '',
+            quoteOrderCode: '',
+            autoProduction: '',
+            defaultData: {},
+            select: {},
+            children: selects.value,
+            parentIndex: 0
+          })
+        }
+        result = merge.map((itemM) => {
+          itemM.parentIndex =
+            selects.value.indexOf(itemM.index) >= 0 ? parentIndex : 0
+          return itemM
+        })
+        forms.value.forEach((itemF) => {
+          result.map((itemR) => {
+            if (itemF.index == itemR.index)
+              itemF.parentIndex = itemR.parentIndex
+          })
+        })
+        nextTick(() => {
+          setProName( forms.value.length - 1, name.value)
+        })
+        active.value = item.children.length ? item.index : newItemIndex
+        activeSub.value = selects.value.length ? selects.value[0] : -1
+        destroy()
+      }}
+      onOpened={() => {
+        name.value = item.children.length ? item.form.finishedProductName : 
+          ('拼版' + numberArr[pingbangIndex.value])
+        selects.value = item.children.length ? item.children : []
+        mergeData.value.forEach(async (itemC) => {
+          console.log(itemC, '---')
+          if(!itemC.form.finishedProductName) itemC.form.finishedProductName = '未命名'
+          if(item.children.includes(itemC.index))  await tableRef.value.toggleRowSelection(itemC, true)
+        })
+      }}
+    >
+      <div class={'flex items-center mb-1'}>
+        <span class={'font-bold'}>拼版组名：</span>
+        <ElInput 
+          style="width: 600px" 
+          v-model={name.value}
+          placeholder="请输入拼版组名"
+        />
+      </div>
+      <el-table
+        ref={tableRef}
+        data={mergeData.value}
+        onSelectionChange={(row) => {
+          selects.value = row.map(itemR => itemR.index)
+        }}
+      >
+        <cols></cols>
+      </el-table>
+    </qyDialog>
+  )
+}
+function dismantleHandle(item, fn) {
+  let formData = forms.value
+  if (item.children.length) {
+    formData.forEach((itemF) => {
+      if (item.children.indexOf(itemF.index) >= 0) {
+        itemF.parentIndex = 0
+        itemF.costCostAmount = item.costCostAmount
+        itemF.freight = item.freight
+        itemF.quoteOrderCode = item.quoteOrderCode
+      }
+    })
+    formData.splice(
+      formData.findIndex((itemF) => itemF.index == item.index),
+      1
+    )
+    forms.value = formData
+    active.value = item.children[0]
+    fn?.()
+  }
+}
+function changeStatus(e) {
+  setTabIndexStatus(e.index, e.status, e.text)
+}
+function setTabStatus(index, status, msg) {
+  forms.value[index].status = status
+  forms.value[index].msg = msg
+}
+function setTabIndexStatus(index, status, msg) {
+  let formsIndex = forms.value.findIndex(itemF => itemF.index == index) 
+  forms.value[formsIndex].status = status
+  forms.value[formsIndex].msg = msg
+}
+
+function setProName(index, name) {
+  // console.log('213', name, index)
+  // forms.value[index]
+  forms.value[index].form.finishedProductName = name
+}
+function copyHandle(item) {
+  forms.value.map(item => {
+    if(item.index == active.value) item.copyOrigin = ''
+  })
+  let newItem = cloneDeep(item)
+  newItem.index = uniqueId()
+  newItem.tapsItem = ''
+  newItem.msg = ''
+  newItem.status = ''
+  newItem.copyOrigin = {
+    ...item,
+    productDetail: item
+      .productRef()
+      ?.getForm({ removeProperty: ['__parent'] })?.[0],
+    index: uniqueId(),
+    form: item.form
+  }
+  console.log({ newItem })
+  forms.value.push(newItem)
+}
+function perview(comfirm) {
+  if (forms.value.some((i) => !i.productRef))
+    return ElMessage.warning('请输入订单号')
+  const { destroy } = createInstance(
+    <qyDialog
+      width="80vw"
+      modelValue={true}
+      show-fullscreen={true}
+      title="产品信息预览"
+      onCancel={() => destroy()}
+      onConfirm={() => {
+        if (comfirm !== '') {
+          {
+            /* let valid = true
+          forms.value.forEach((form, index) => {
+            if (form.status === 'success') return
+            if (!form.form.finishedProductName) {
+              ElMessage.error('所有货品都要有货品名称')
+              setTabStatus(index, 'warning', '必须输入货品名称')
+              valid = false
+            }
+          })
+          if (valid) { */
+          }
+          comfirm()
+          destroy()
+          {
+            /* } */
+          }
+        }
+        if (comfirm == '') {
+          destroy()
+        }
+      }}
+    >
+      {forms.value.map((form) => {
+        return (
+          <div class="mb-8 p-4 rounded-t-none bg-[#f4f7ff] shadow rounded-lg">
+            <ProdTable
+              name={form.form.finishedProductName}
+              presetProductName={form.presetProductName}
+              flowProductRemark={form.form.flowProductRemark}
+              treeProd={form.productRef().getForm()}
+              onChangeName={(data) => {
+                form.form.finishedProductName = data
+              }}
+            />
+          </div>
+        )
+      })}
+    </qyDialog>
+  )
+}
+function flatten2(arr) {
+  let newArr = arr.map((item) => item.wareOrders?.split(',') || [])
+  return newArr.flat()
+}
+function handleSelectDelivery() {
+  const { destroy } = createInstance(
+    <qyDialog
+      width="80vw"
+      modelValue={true}
+      show-fullscreen={true}
+      title="配货列表"
+      onCancel={() => destroy()}
+      onConfirm={() => {
+        addTaps()
+        destroy()
+      }}
+    >
+      <allocation ref={allocationRef} />
+    </qyDialog>
+  )
+}
+const tapsItem = ref(null)
+function addTaps() {
+  let selectsArr = flatten2(allocationRef.value?.selection)
+  if (selectsArr.length > 0) {
+    selectsArr.map((item) => {
+      console.log('selectsArr', item)
+      forms.value.push({
+        index: uniqueId(),
+        tapsItem: item,
+        form: {},
+        product: null,
+        presetProductName: '',
+        quoteOrderCode: '',
+        autoProduction: '',
+        defaultData: {},
+        select: {},
+        children: []
+      })
+      // active.value = index
+    })
+    console.log('forms---', forms.value)
+  }
+}
+// 清除当前关联生产单
+function handleSetSelect({ index, select }) {
+  const cur = forms.value.findIndex((form) => form.index === index)
+  forms.value[cur].select = {}
+  emitter.emit('ProdcutForms', forms.value)
+}
+
+function handleSetProduct({
+  index,
+  productRef,
+  form,
+  presetProductName,
+  quoteOrderCode,
+  autoProduction
+}) {
+  Object.assign(
+    forms.value.find((form) => form.index === index),
+    {
+      index,
+      productRef,
+      form,
+      presetProductName,
+      quoteOrderCode,
+      autoProduction
+    }
+  )
+}
+
+function removeHandle(formIndex) {
+  const index = forms.value.findIndex((i) => i.index === formIndex)
+  forms.value.splice(index, 1)
+  active.value = forms.value[index - 1]?.index ?? forms.value[0].index
+  if(forms.value.find(itemF => itemF.index == active.value )?.children.length) {
+    activeSub.value = forms.value.find(itemF => itemF.index == active.value ).children[0]
+  }
+  emitter.emit('ProdcutForms', forms.value)
+  toggle()
+}
+
+init()
+
+async function init() {
+  const [err, res] = await to(
+    RequestAPI.getProductCategoryVo({
+      conditions: ''
+    })
+  )
+  if (!err && res.data) {
+    cates.value = nestedCategories(res.data)
+  }
+}
+
+const navObj = computed(() => {
+  let navObj = forms.value.find(item => item.index == active.value)
+  if(navObj) {
+    navObj.navIndex = navObj.children.findIndex(itemF => itemF == activeTab.value) + 1
+    return navObj
+  }
+})
+
+function handleAddForm() {
+  const index = uniqueId()
+  forms.value.push({
+    index,
+    tapsItem: '',
+    form: {
+      finishedProductName: ''
+    },
+    product: null,
+    presetProductName: '',
+    quoteOrderCode: '',
+    autoProduction: '',
+    defaultData: {},
+    select: {},
+    children: []
+  })
+  active.value = index
+}
+
+function nestedCategories(data) {
+  const ret = []
+  const temp = data
+  for (const item of data) {
+    if (!item.parentCateCode) {
+      ret.push(item)
+    } else {
+      const target = temp.find((i) => i.cateProductCode === item.parentCateCode)
+      if (target) {
+        ;(target.children ? target.children : (target.children = [])).push(item)
+      }
+    }
+  }
+  return ret
+}
+</script>

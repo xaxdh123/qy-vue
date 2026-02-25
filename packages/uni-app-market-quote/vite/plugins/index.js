@@ -1,0 +1,29 @@
+import vue from '@vitejs/plugin-vue'
+import vueJSX from '@vitejs/plugin-vue-jsx'
+import createAutoImport from './auto-import'
+import createSvgIcon from './svg-icon'
+import createCompression from './compression'
+import createSetupExtend from './setup-extend'
+import babel from 'vite-plugin-babel'
+
+export default function createVitePlugins (viteEnv, isBuild = false) {
+  const vitePlugins = [
+    vue(),
+    vueJSX(),
+    babel({
+      babelConfig: {
+        plugins: [
+          ['@babel/plugin-proposal-decorators', { legacy: true }],
+          ['@babel/plugin-proposal-class-properties', { loose: true }],
+          //引入jsx 不报错的问题
+          ['@vue/babel-plugin-jsx']
+        ]
+      }
+    })
+  ]
+  vitePlugins.push(createAutoImport())
+  vitePlugins.push(createSetupExtend())
+  vitePlugins.push(createSvgIcon(isBuild))
+  isBuild && vitePlugins.push(...createCompression(viteEnv))
+  return vitePlugins
+}

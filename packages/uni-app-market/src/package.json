@@ -1,0 +1,24 @@
+{
+    "id": "yh-code-input",
+    "name": "验证码 验证码输入框 验证码输入 codeInput",
+    "displayName": "验证码 验证码输入框 验证码输入 codeInput",
+    "version": "1.0.3",
+    "description": "简易通用验证码输入框组件 开箱即用 可自定义配置 兼容vue2 vue3 小程序 APP H5 支持粘贴",
+    "keywords": [
+        "验证码",
+        "输入框",
+        "codeInput",
+        "验证码输入框"
+    ],
+    "dcloudext": {
+        "type": "component-vue",
+        "sale": {
+            "regular": {
+                "price": "0.00"
+            },
+            "sourcecode": {
+                "price": "0.00"
+            }
+        }
+    }
+}

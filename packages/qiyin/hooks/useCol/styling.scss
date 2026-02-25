@@ -1,0 +1,17 @@
+.el-table__body .el-table__row {
+  .qiyinCol__combineSlot {
+    transition: background-color 0.25s;
+  }
+
+  &:hover {
+    .qiyinCol__combineSlot {
+      background-color: var(--el-fill-color-light);
+    }
+  }
+}
+
+.qiyinCol__msg {
+  animation: qiyinCol__msg-slide-in 0.2s ease-out forwards;
+}
+
+

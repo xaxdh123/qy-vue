@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsxImportSource": "vue",
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@lib/*": ["lib/*"],
+      "@api/*": ["src/api/__generated__/*"]
+    }
+  },
+  "include": ["src/**/*", "lib/**/*", "../qiyin/**/*", "build/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

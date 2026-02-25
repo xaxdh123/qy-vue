@@ -1,0 +1,25 @@
+build-job:       # This job runs in the build stage, which runs first.
+  stage: build
+  script:
+    - uname -a
+    - id
+    - cd /www/wwwroot/qy-workspace/
+    - git pull
+    # - cd /www/wwwroot/qy-workspace/packages/permission
+    # - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/foundation
+    # - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/production
+    # - npm run build
+    - cd /www/wwwroot/qy-workspace/packages/erp
+    - npm run build
+    - cd /www/wwwroot/qy-workspace/packages/quotation
+    - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/market
+    # - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/resource
+    # - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/app
+    # - npm run build
+    # - cd /www/wwwroot/qy-workspace/packages/quotate-page
+    # - npm run build
