@@ -1,0 +1,462 @@
+@import url("./iconfont/iconfont.css");
+
+:root {
+  --tree-node-children-position: absolute;
+  --tree-node-children-top: 60px;
+  --tree-node-flex-direction: row;
+}
+
+.zm-tree-org {
+  height: 100%;
+  position: relative;
+  background: #fff;
+  box-sizing: border-box;
+  .zm-draggable {
+    touch-action: none;
+    position: absolute;
+    box-sizing: border-box;
+    &:not(.dragging) {
+      transition: all 0.1s;
+    }
+  }
+
+  .recycle-container {
+    border-top: 1px solid #e5e7eb;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 10%;
+  }
+
+  .zoom-container {
+    position: relative;
+    width: 100%;
+    // height: 80%;
+    overflow: hidden;
+    text-align: center;
+    transform-origin: left top;
+    &.is-center {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+
+}
+.tree-org {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  &:before, &:after {
+    content: '';
+    display: flex;
+  }
+  &:after {
+    clear: both;
+  }
+  &-node, &-node__children {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    &:before, &:after {
+      transition: all .35s;
+    }
+  }
+
+  &-node {
+    padding-top: 20px;
+    display: flex;
+    flex-direction: var(--tree-node-flex-direction);
+    align-items: center;
+    vertical-align: top;
+    position: relative;
+    margin-left: 2px;
+    &.is-leaf, &.collapsed {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    &:before, &:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 19px;
+    }
+
+    // 子节点头顶连接线(竖线)
+    &:after {
+      left: 50%;
+      border-left: 1px solid #ddd;
+    }
+
+    // 子节点头顶连接线(横线)
+    &:not(:first-child):before,
+    &:not(:last-child):after {
+      border-top: 1px solid #ddd;
+    }
+
+    &__content {
+      position: relative;
+      display: inline-block;
+      user-select: none;
+      z-index: 2;
+      &.is-empty.is-edit {
+        width: 50px;
+        height: 100px;
+      }
+      .tree-org-node__inner {
+        text-align: center;
+        border-radius: 2px;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, .15);
+        position: relative;
+        width: auto;
+      }
+      .tree-org-node__text {
+        padding: 10px 15px;
+        width: max-content;
+      }
+    }
+    &__expand {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      color: #000;
+      z-index: 10;
+      line-height: 18px;
+      margin-left: -10px;
+      margin-top: 8px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      box-shadow: 0 0 2px rgba(0, 0, 0, .15);
+      cursor: pointer;
+      transition: all .35s ease;
+      &.expanded {
+        margin-left: -9px;
+      }
+      &:hover {
+        background-color: #e7e8e9;
+        transform: scale(1.15);
+      }
+
+      // 绘制展开按钮
+      .tree-org-node__expand-btn {
+        &:before, &:after {
+          content: '';
+          position: absolute;
+        }
+
+        &:before {
+          top: 50%;
+          left: 4px;
+          right: 4px;
+          height: 0;
+          border-top: 1px solid #ccc;
+        }
+
+        &:after {
+          top: 4px;
+          left: 50%;
+          bottom: 4px;
+          width: 0;
+          border-left: 1px solid #ccc;
+        }
+      }
+
+      // 绘制收起按钮
+      &.expanded {
+        .tree-org-node__expand-btn:after {
+          border: none;
+        }
+        // .tree-org-node__expand-btn:before {
+        //   border: none;
+        // }
+        //  .tree-org-node__expand-btn {
+        //   display: inline-block;
+        //   width: 16px;
+        //   height: 16px;
+        //   cursor: pointer;
+        //   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%230891b2' stroke-linecap='round' stroke-linejoin='round' stroke-width='4' d='M24 42V6m12 24L24 42L12 30'/%3E%3C/svg%3E");
+        //   background-size: contain;
+        //   background-repeat: no-repeat;
+        //   background-position: center;
+        //   transition: transform 0.3s ease;
+        // }
+      }
+    }
+  }
+}
+
+.collapsable .tree-org-node.collapsed {
+  padding-bottom: 30px;
+  .tree-org-node__content:after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 50%;
+    height: 680px;
+    border-right: 1px solid #ddd;
+  }
+}
+.tree-org > .tree-org-node {
+  display: flex!important;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0;
+  &:after {
+    border-left: 0;
+  }
+}
+.tree-org-node__children {
+  display: flex;
+  width: 100%;
+  position: var(--tree-node-children-position);
+  justify-content: center;
+  z-index: 1;
+  top: var(--tree-node-children-top);
+
+  // 展开按钮的下连接
+  &:before {
+    content: '';
+    position: absolute;
+    top: -25%;
+    left: 50%;
+    width: 0;
+    height: 15px;
+    border-left: 1px solid #ddd;
+  }
+  &:after {
+    content: '';
+    display: flex;
+    clear: both;
+  }
+}
+
+.tree-org-node__selected{
+  background-color: #409EFF !important;
+  color: white !important;
+}
+
+.horizontal {
+  & > .tree-org-node{
+    flex-direction: row;
+  }
+  .tree-org-node {
+    display: flex;
+    float: none;
+    padding-top: 0;
+    padding-left: 20px;
+
+    &.is-leaf, &.collapsed {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    &:before, &:after {
+      width: 19px;
+      height: 50%;
+    }
+
+    &:after {
+      top: 50%;
+      left: 0;
+      border-left: 0;
+    }
+
+    // 横排暂时没考虑
+    &:only-child:before {
+      top: 1px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    // 横排暂时没考虑
+    &:not(:first-child):before,
+    &:not(:last-child):after {
+      border-top: 0;
+      border-left: 1px solid #ddd;
+    }
+
+    // 横排暂时没考虑
+    &:not(:only-child):after {
+      border-top: 1px solid #ddd;
+    }
+
+    .tree-org-node-inner {
+      display: flex;
+    }
+
+  }
+
+  .tree-org-node__content {
+    display: flex;
+    vertical-align: middle;
+    padding: 5px 0;
+  }
+
+  &.collapsable .tree-org-node.collapsed {
+    padding-right: 30px;
+
+    // 横排暂时没考虑
+    .tree-org-node__content:after {
+      top: 0;
+      left: 100%;
+      width: 20px;
+      height: 50%;
+      border-right: 0;
+      border-bottom: 1px solid #ddd;
+    }
+  }
+
+  .tree-org-node__expand {
+    top: 50%;
+    left: 100%;
+    margin-top: -11px;
+    margin-left: 9px;
+    &.expanded {
+      margin-top: -10px;
+    }
+  }
+
+  & > .tree-org-node:only-child:before {
+    border-bottom: 0;
+  }
+
+  .tree-org-node__children {
+    display: flex;
+    vertical-align: middle;
+    padding-top: 0;
+    padding-left: 20px;
+    position: relative;
+    transform: none;
+    left: auto;
+
+    // 横排暂时没考虑
+    &:before {
+      top: 50%;
+      left: 0;
+      width: 20px;
+      height: 0;
+      border-left: 0;
+      border-top: 1px solid #ddd;
+    }
+    &:after {
+      display: none;
+    }
+
+    & > .tree-org-node {
+      display: block;
+    }
+  }
+}
+// 拖拽的组织架构图样式
+.clone-tree-org{
+  opacity: 0;
+  position: fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+}
+// 操作按钮样式
+.zm-tree-handle {
+  position: absolute;
+  .zm-tree-percent,
+  .zm-tree-handle-item {
+    width: 32px;
+    height: 32px;
+    user-select: none;
+    line-height: 32px;
+    font-size: 12px;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  // tools 图标按钮
+  .zm-tree-handle-item {
+    color: #999;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+
+    &:hover {
+      color: #2d8cf0;
+      background: #f0faff;
+      border-color: #2d8cf0;
+      .zm-tree-restore {
+        border-color: #2d8cf0;
+        &:after {
+          border-color: #2d8cf0;
+        }
+      }
+    }
+    .zm-tree-icon {
+      font-size: 18px;
+    }
+    .zm-tree-restore {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1px solid #aaa;
+      margin-left: -2px;
+      margin-bottom: -2px;
+      &:after {
+        content: "";
+        display: block;
+        height: 100%;
+        border-top: 1px solid #aaa;
+        border-right: 1px solid #aaa;
+        transform: translate(3px, -3px);
+      }
+    }
+    .zm-tree-svg{
+      display: flex;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      img {
+        width: 50%;
+        height: 50%;
+        vertical-align: middle;
+        opacity: 0.5;
+      }
+    }
+  }
+}
+// 右键菜单样式
+.zm-tree-contextmenu {
+  position: fixed;
+  top: 100px;
+  left: 100px;
+  z-index: 100;
+  background: #fff;
+  overflow: hidden;
+  padding: 5px 0px;
+  border: 1px solid #ddd;
+  box-shadow: 0px 2px 10px 0px rgba(29, 29, 31, 0.1);
+  ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    font-size: 12px;
+    padding: 5px 10px;
+    cursor: pointer;
+    list-style-type: none;
+    &:hover {
+      color: #2d8cf0;
+      background: #f0faff;
+    }
+  }
+  .copy-textarea {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "uni-app-market-quote",
+  "version": "1.0.0",
+  "description": "小程序报价",
+  "author": "qy",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "file-upload": "npx ts-node --project ../../tsconfig.node.json ./build/file-upload/index.ts --module-name-first-tag",
+    "analyzer": "npx vite-bundle-visualizer",
+    "build": "vite build",
+    "build:prod": "vite build && npm run file-upload",
+    "build:stage": "vite build --mode staging",
+    "build:api": "npx ts-node --project ../../tsconfig.node.json ./build/api-build/index.ts --module-name-first-tag",
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.vue --ignore-path .gitignore --fix src"
+  },
+  "dependencies": {
+    "@dcloudio/uni-webview-js": "^0.0.3"
+  }
+}

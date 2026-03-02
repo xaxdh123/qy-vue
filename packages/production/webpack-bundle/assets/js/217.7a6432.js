@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkqyproduction=self.webpackChunkqyproduction||[]).push([[217],{8217:(e,t,r)=>{r.r(t),r.d(t,{default:()=>p});var u=r(6124),a=r(7707);const p={__name:"index",setup(e){const t=(0,a.yj)(),r=(0,a.tv)(),{params:p,query:n}=t,{path:s}=p;return r.replace({path:"/"+s,query:n}),(e,t)=>((0,u.wg)(),(0,u.iD)("div"))}}}}]);

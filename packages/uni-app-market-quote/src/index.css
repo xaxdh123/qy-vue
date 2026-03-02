@@ -1,0 +1,8 @@
+/* @tailwind base; */
+@tailwind components;
+@tailwind utilities;
+
+.el-input__inner::selection {
+    background-color: #409eff;
+    color: white;
+}

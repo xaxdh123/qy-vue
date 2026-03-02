@@ -1,0 +1,7 @@
+build-job:       # This job runs in the build stage, which runs first.
+  stage: build
+  script:
+    - uname -a
+    - id
+    - cd /data/SYS-QIYIN/permission-front/
+    - sh go.sh run

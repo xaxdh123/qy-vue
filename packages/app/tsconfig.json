@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@api/*": ["src/api/__generated__/*"],
+      "@qiyin/*": ["../qiyin/*"]
+    }
+  },
+  "include": ["src/**/*", "../qiyin/**/*", "build/**/*", "public/fabric.js"],
+  "exclude": ["node_modules", "dist"]
+}

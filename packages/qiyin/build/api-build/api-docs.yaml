@@ -1,0 +1,3584 @@
+  openapi: 3.0.1
+info:
+  title: XXX用户系统API
+  description: Knife4j集成springdoc-openapi示例
+  termsOfService: http://doc.xiaominfo.com
+  license:
+    name: Apache 2.0
+    url: http://doc.xiaominfo.com
+  version: "1.0"
+servers:
+- url: http://192.168.22.102:31500
+  description: Generated server url
+tags:
+- name: 基础属性模块
+- name: 工艺属性模块
+- name: 全局配置模块
+- name: 基础工序模块
+- name: 基础属性模型模块
+- name: 材质属性模型模块
+- name: 基础属性分类模块
+- name: 三方请求模块
+- name: 产品模块
+- name: 车间模块
+- name: 印刷机器模块
+paths:
+  /workshop/updateWorkshop:
+    post:
+      tags:
+      - 车间模块
+      summary: 修改车间
+      operationId: updateWorkshop
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryProcessWorkshopDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/updateCategory:
+    post:
+      tags:
+      - 车间模块
+      summary: 修改车间属性分类
+      operationId: updateCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryProcessWorkshopCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/saveWorkshop:
+    post:
+      tags:
+      - 车间模块
+      summary: 新增车间
+      operationId: saveWorkshop
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryProcessWorkshopDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/saveCategory:
+    post:
+      tags:
+      - 车间模块
+      summary: 新增车间 属性分类列表
+      operationId: saveCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryProcessWorkshopCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/getWorkshopPage:
+    post:
+      tags:
+      - 车间模块
+      summary: 获取车间
+      operationId: getWorkshopPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/getWorkshopDetails:
+    post:
+      tags:
+      - 车间模块
+      summary: 获取车间详情
+      operationId: getWorkshopDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/getList:
+    post:
+      tags:
+      - 车间模块
+      summary: 获取车间列表
+      operationId: getList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/getCategory:
+    post:
+      tags:
+      - 车间模块
+      summary: 获取车间属性分类列表
+      operationId: getCategory
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/deleteWorkshop:
+    post:
+      tags:
+      - 车间模块
+      summary: 批量删除车间
+      operationId: deleteWorkshop
+      parameters:
+      - name: codes
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/deleteCategory:
+    post:
+      tags:
+      - 车间模块
+      summary: 删除车间属性分类
+      operationId: deleteCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /upload:
+    post:
+      tags:
+      - 三方请求模块
+      operationId: upload
+      parameters:
+      - name: multipartFiles
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: string
+            format: binary
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /product/updateProduct:
+    post:
+      tags:
+      - 产品模块
+      summary: 修改产品
+      operationId: updateProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/upWidgetCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 修改部件分类
+      operationId: upWidgetCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductWidgetCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/upProductCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 修改产品分类
+      operationId: upProductCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/saveWidgetCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 新增部件分类
+      operationId: saveWidgetCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductWidgetCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/saveProduct:
+    post:
+      tags:
+      - 产品模块
+      summary: "新增产品,"
+      operationId: saveProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/saveProductView:
+    post:
+      tags:
+      - 产品模块
+      summary: 新增产品预览
+      operationId: saveProductView
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/saveProductCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 新增产品分类
+      operationId: saveProductCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleFinishedProductCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getWidgetProductCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 获取产品部件分类
+      operationId: getWidgetProductCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getWidgetDetails:
+    post:
+      tags:
+      - 产品模块
+      summary: "获取部件详情,"
+      operationId: getWidgetDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getProductPage:
+    post:
+      tags:
+      - 产品模块
+      summary: 获取产品
+      operationId: getProductPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getProductList:
+    post:
+      tags:
+      - 产品模块
+      summary: 产品列表
+      operationId: getProductList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getProductDetails:
+    post:
+      tags:
+      - 产品模块
+      summary: "获取产品详情,"
+      operationId: getProductDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getProductCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 获取产品成品分类
+      operationId: getProductCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/delWidgetCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 删除产品部件分类
+      operationId: delWidgetCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/delProductCategory:
+    post:
+      tags:
+      - 产品模块
+      summary: 删除产品成品分类
+      operationId: delProductCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/delBatchWidget:
+    post:
+      tags:
+      - 产品模块
+      summary: 批量删除部件
+      operationId: deleteBatchProductWidget
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/delBatchProduct:
+    post:
+      tags:
+      - 产品模块
+      summary: 批量删除成品
+      operationId: deleteBatchProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/chooseProduct:
+    post:
+      tags:
+      - 产品模块
+      summary: 选择产品
+      operationId: chooseProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/updateProcess:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 修改工序
+      operationId: updateProcess
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryCraftProcessDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/updateCategory:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 修改工序属性分类
+      operationId: updateCategory_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryCraftProcessCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/saveProcess:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 新增工序
+      operationId: saveProcess
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryCraftProcessDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/saveCategory:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 新增工序 属性分类列表
+      operationId: saveCategory_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryCraftProcessCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getProcessPage:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 获取工序
+      operationId: getProcessPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getProcessDetails:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 获取工序详情
+      operationId: getProcessDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getProcessDetailsByCraft:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 根据工艺获取工序详情
+      operationId: getProcessDetailsByCraft
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getList:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 获取工序列表
+      operationId: getList_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getCategory:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 获取工序属性分类列表
+      operationId: getCategory_1
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/deleteProcess:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 批量删除工序
+      operationId: deleteProcess
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/deleteCategory:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 删除工序属性分类
+      operationId: deleteCategory_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/updateMaterial:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 修改材质
+      operationId: updateMaterial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductOriginMaterialSpuVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/upMaterialCategory:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 编辑材质属性分类
+      operationId: upMaterialCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductOriginMaterialCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/saveMaterial:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 新增材质
+      operationId: saveMaterial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductOriginMaterialSpuVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/saveMaterialCategory:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 新增材质属性分类
+      operationId: saveMaterialCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductOriginMaterialCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getSpuBySku:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 根据sku获取spu
+      operationId: getSpuBySku
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getMaterialPage:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 获取材质
+      operationId: getMaterialPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getMaterialList:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 获取材质spu属性列表
+      operationId: getMaterialList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getMaterialDetails:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 获取材质详情
+      operationId: getMaterialDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getMaterialCategory:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 获取材质属性分类列表
+      operationId: getCategory_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/deleteMaterialCategory:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 删除材质属性分类
+      operationId: deleteMaterialCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/delMaterialSpu:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 批量删除材质Spu
+      operationId: delMaterialSpu
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/delMaterialSku:
+    post:
+      tags:
+      - 材质属性模型模块
+      summary: 删除材质Sku
+      operationId: delMaterialSku
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/updateMachine:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 修改机器
+      operationId: updateMachine
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryWorkshopMachineDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/updateCategory:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 修改机器分类
+      operationId: updateCategory_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryWorkshopMachineCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/saveMachine:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 新增机器
+      operationId: saveMachine
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryWorkshopMachineDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/saveCategory:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 新增机器分类
+      operationId: saveCategory_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryWorkshopMachineCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/getMachinePage:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 获取机器
+      operationId: getMachinePage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/getMachineDetails:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 获取机器详情
+      operationId: getMachineDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/getList:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 获取机器列表
+      operationId: getList_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/getCategory:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 获取机器分类列表
+      operationId: getCategory_3
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/deleteMachine:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 批量删除机器
+      operationId: deleteMachine
+      parameters:
+      - name: codes
+        in: query
+        required: true
+        schema:
+          type: array
+          items:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/deleteCategory:
+    post:
+      tags:
+      - 印刷机器模块
+      summary: 删除机器属性分类
+      operationId: deleteCategory_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /logout:
+    post:
+      tags:
+      - 三方请求模块
+      operationId: logout
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /getUserList:
+    post:
+      tags:
+      - 三方请求模块
+      summary: "获取权限系统用户列表(可查询字段：deptId,userId,phonenumber)"
+      operationId: getUserList
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /getDeptList:
+    post:
+      tags:
+      - 三方请求模块
+      summary: 获取权限系统部门列表(可查询字段：deptName 部门名称)
+      operationId: getDeptList
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /craft/updateCraft:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 修改工艺
+      operationId: updateCraft
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductEffectCraftVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/updateCategory:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 修改工艺属性分类
+      operationId: updateCategory_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductEffectCraftCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/saveCraft:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 保存工艺属性
+      operationId: saveCraft
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductEffectCraftVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/saveCraftCategory:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 保存工艺属性分类
+      operationId: saveCraftCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductEffectCraftCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/getCraftPage:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 获取工艺
+      operationId: getCraftPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/getCraftList:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 工艺列表展示
+      operationId: getCraftList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/getCategory:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 获取工艺属性分类列表
+      operationId: getCategory_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/deleteCraft:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 批量删除工艺，craftCode数组
+      operationId: deleteCraft
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/deleteCraftCategory:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 删除工艺属性分类
+      operationId: deleteCraftCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/craftDetails:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 获取工艺属性详情
+      operationId: craftDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /craft/batchDetails:
+    post:
+      tags:
+      - 工艺属性模块
+      summary: 批量获取工艺详情
+      operationId: batchDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/updateModel:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 基础属性模板更新
+      operationId: updateModel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasicAttributeLimitModelVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/updateCategory:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 基础属性模板分类更新
+      operationId: updateCategory_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeLimitModelCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/saveModel:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 新增属性模板
+      operationId: saveModel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasicAttributeLimitModelVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/saveCategory:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 新增属性模板分类
+      operationId: saveCategory_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeLimitModelCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModel:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 获取基础属性模板
+      operationId: getModel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModelValueByCode:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: "根据code查询属性模板限值范围,只要code"
+      operationId: getModelValueById
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModelList:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 获取基础属性模板列表
+      operationId: getModelList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModelDetails:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 获取基础属性模板详情，传模板code
+      operationId: getModelDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/deleteCategory:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: "删除属性模板分类,只传code"
+      operationId: deleteCategory_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/delAttrModel:
+    post:
+      tags:
+      - 基础属性模型模块
+      summary: 基础属性模板批量删除
+      operationId: delAttrModel
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicCategory/updateCategory:
+    post:
+      tags:
+      - 基础属性分类模块
+      summary: 修改属性分类
+      operationId: updateCategory_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicCategory/saveCategory:
+    post:
+      tags:
+      - 基础属性分类模块
+      summary: 新增属性分类
+      operationId: saveCategory_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeCategory'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicCategory/getCategoryList:
+    post:
+      tags:
+      - 基础属性分类模块
+      summary: 属性分类列表展示
+      operationId: getCategoryList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/updateBasic:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 基础属性更新
+      operationId: updateBasic
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/saveBasic:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 基础属性新增
+      operationId: saveBasic
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeVo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/saveBasicLimit:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 新增属性限制范围
+      operationId: saveBasicLimit
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductBasicAttributeLimit'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/list:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 基础属性列表展示
+      operationId: getBasicList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/getDetails:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 获取属性详情
+      operationId: getDetails
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/getBasicPage:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 获取属性
+      operationId: getBasicPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/getAttrName:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 获取属性名称
+      operationId: getAttrName
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/getAllAttr:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 获取全部属性
+      operationId: getAllAttr
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/getAllAttrNotPage:
+    post:
+      tags:
+      - 基础属性模块
+      summary: "获取全部属性,不分页"
+      operationId: getAllAttrNotPage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BasePage'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/deleteCategory:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 删除属性分类
+      operationId: deleteCategory_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basic/deleteBasicList:
+    post:
+      tags:
+      - 基础属性模块
+      summary: 批量删除属性
+      operationId: deleteBasicList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonNode'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /address/updateAddress:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 修改工厂地址
+      operationId: updateAddress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryAddressInfo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /address/saveAddress:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 新增工厂地址
+      operationId: saveAddress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryAddressInfo'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /address/getAddressList:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 获取工厂地址列表
+      operationId: getAddressList
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /address/deleteAddress:
+    post:
+      tags:
+      - 基础工序模块
+      summary: 批量删除工厂地址
+      operationId: deleteAddress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: integer
+                format: int64
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /workshop/getChildCategory:
+    get:
+      tags:
+      - 车间模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /v3/api-docs:
+    get:
+      tags:
+      - open-api-controller-web-mvc
+      operationId: getDocumentation
+      parameters:
+      - name: group
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+            application/hal+json:
+              schema:
+                type: string
+  /v2/api-docs:
+    get:
+      tags:
+      - swagger-2-controller-web-mvc
+      operationId: getDocumentation_1
+      parameters:
+      - name: group
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+            application/hal+json:
+              schema:
+                type: string
+  /swagger-resources:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+  /swagger-resources/configuration/ui:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+  /swagger-resources/configuration/security:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+  /product/getWidgetChildCategory:
+    get:
+      tags:
+      - 产品模块
+      summary: 获取部件分类及其下面子分类
+      operationId: getWidgetChildCategory
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getLikeProduct:
+    get:
+      tags:
+      - 产品模块
+      summary: 查询产品信息
+      operationId: getLikeProduct
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /product/getChildCategory:
+    get:
+      tags:
+      - 产品模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_1
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /process/getChildCategory:
+    get:
+      tags:
+      - 基础工序模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_2
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /material/getChildCategory:
+    get:
+      tags:
+      - 材质属性模型模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_3
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/getChildCategory:
+    get:
+      tags:
+      - 印刷机器模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_4
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /machine/.:
+    get:
+      tags:
+      - 印刷机器模块
+      summary: 获取全部机器
+      operationId: getAllMachine
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /global/getConfig:
+    get:
+      tags:
+      - 全局配置模块
+      summary: 获取下拉列表配置(1:类型，2：单位)
+      operationId: getConfig
+      parameters:
+      - name: num
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /getRouters:
+    get:
+      tags:
+      - 三方请求模块
+      operationId: getRouters
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /getInfo:
+    get:
+      tags:
+      - 三方请求模块
+      operationId: getInfo
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /craft/getChildCategory:
+    get:
+      tags:
+      - 工艺属性模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_5
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModelCategory:
+    get:
+      tags:
+      - 基础属性模型模块
+      summary: 获取属性模板分类
+      operationId: getModelCategory
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getModelAll:
+    get:
+      tags:
+      - 基础属性模型模块
+      summary: 获取全部基础属性模板
+      operationId: getModelAll
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicModel/getChildCategory:
+    get:
+      tags:
+      - 基础属性模型模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_6
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+  /basicCategory/getChildCategory:
+    get:
+      tags:
+      - 基础属性分类模块
+      summary: 获取分类及其下面子分类
+      operationId: getChildCategory_7
+      parameters:
+      - name: conditions
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AjaxResult'
+components:
+  schemas:
+    FactoryProcessWorkshopDto:
+      type: object
+      properties:
+        factoryWorkshopCode:
+          type: string
+        workshopCateCode:
+          type: string
+        workshopCateName:
+          type: string
+        factoryWorkshopName:
+          type: string
+        factoryAddressId:
+          type: integer
+          format: int64
+        workshopAdmin:
+          type: integer
+          format: int64
+        workshopAdminName:
+          type: string
+        remark:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        curStatus:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+        updateVersion:
+          type: integer
+          format: int32
+        workshopUserIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        processCodes:
+          type: array
+          items:
+            type: string
+    AjaxResult:
+      type: object
+      properties:
+        empty:
+          type: boolean
+      additionalProperties:
+        type: object
+    FactoryProcessWorkshopCategory:
+      type: object
+      properties:
+        cateWorkshopCode:
+          type: string
+        cateName:
+          type: string
+        parentCateCode:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+    BasePage:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        code:
+          type: string
+          description: 通用code
+        conditions:
+          type: string
+          description: 通用条件如  name
+        category:
+          type: array
+          description: 通用分类
+          items:
+            type: string
+            description: 通用分类
+        type:
+          type: string
+          description: 通用类别
+        required:
+          type: string
+          description: 是否必选
+    SaleFinishedProductAttrRel:
+      required:
+      - productAttrDefault
+      type: object
+      properties:
+        finishedProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        productAttrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        productAttrName:
+          maxLength: 60
+          minLength: 0
+          type: string
+        productAttrType:
+          maxLength: 15
+          minLength: 0
+          type: string
+        productAttrDefault:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        saleFinishedProductAttrValues:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductAttrValue'
+    SaleFinishedProductAttrValue:
+      required:
+      - attrValueDevelop
+      - attrValueDisplay
+      type: object
+      properties:
+        finishedProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        attributeCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        attrValueDisplay:
+          maxLength: 60
+          minLength: 0
+          type: string
+        attrValueDevelop:
+          maxLength: 30
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+    SaleFinishedProductDisplayRel:
+      required:
+      - childProductCode
+      - sortNo
+      type: object
+      properties:
+        finishedProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        parentProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        childProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+    SaleFinishedProductVo:
+      required:
+      - finishedProductCode
+      - finishedProductName
+      - productTypeCode
+      type: object
+      properties:
+        finishedProductCode:
+          type: string
+        finishedProductName:
+          maxLength: 60
+          minLength: 0
+          type: string
+        productTypeCode:
+          maxLength: 15
+          minLength: 0
+          type: string
+        productCateCode:
+          maxLength: 15
+          minLength: 0
+          type: string
+        productCateName:
+          type: string
+        remark:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        shortName:
+          maxLength: 30
+          minLength: 0
+          type: string
+        displayImage:
+          type: string
+        tinyLogo:
+          type: string
+        curStatus:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+        mainProductName:
+          type: string
+        displayRelList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductDisplayRel'
+        productAttrRel:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductAttrRel'
+        craftAttrRelList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductAttrRel'
+        materialAttrList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductAttrRel'
+        proprietaryAttrList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductAttrRel'
+        widgetList:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleFinishedProductVo'
+    SaleFinishedProductWidgetCategory:
+      required:
+      - cateName
+      - catePartCode
+      type: object
+      properties:
+        catePartCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        cateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+    SaleFinishedProductCategory:
+      required:
+      - cateProductCode
+      type: object
+      properties:
+        cateProductCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        cateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+    JsonNode:
+      type: object
+    FactoryCraftProcessDto:
+      required:
+      - craftProcessCateCode
+      - craftProcessCode
+      - craftProcessName
+      - craftProcessType
+      type: object
+      properties:
+        craftProcessCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 工序编码
+        craftProcessName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 工序名称
+        craftProcessCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 工序分类
+        craftProcessCateName:
+          type: string
+        craftProcessType:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: 工序类型
+        remark:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: 备注
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        curStatus:
+          type: integer
+          description: "当前状态 0 启用 , -1 禁用 (前端展示)"
+          format: int32
+        isDel:
+          type: integer
+          description: "分类状态 0 正常 , -1 软删除 (后端过滤)"
+          format: int32
+        updateVersion:
+          type: integer
+          format: int32
+        mainAttrCode:
+          type: string
+        craftCodeList:
+          type: array
+          description: 工艺code
+          items:
+            type: string
+            description: 工艺code
+        machineCodeList:
+          type: array
+          description: 机器code
+          items:
+            type: string
+            description: 机器code
+        mutexCodeList:
+          type: array
+          description: 互斥工序code
+          items:
+            type: string
+            description: 互斥工序code
+        workshopCodeList:
+          type: array
+          items:
+            type: string
+        processValueRelList:
+          type: array
+          items:
+            $ref: '#/components/schemas/FactoryCraftProcessValueRel'
+        processWasteList:
+          type: array
+          items:
+            $ref: '#/components/schemas/FactoryCraftProcessWaste'
+      description: 工序dto
+    FactoryCraftProcessValueRel:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        processCode:
+          type: string
+        displayValue:
+          type: string
+        developValue:
+          type: string
+    FactoryCraftProcessWaste:
+      type: object
+      properties:
+        processWasteId:
+          type: integer
+          format: int64
+        processCode:
+          type: string
+        processDisplayValue:
+          type: string
+        processDevelopValue:
+          type: string
+        wasteNumEachThousand:
+          type: integer
+          format: int32
+        wasteNumEachPlate:
+          type: integer
+          format: int32
+    FactoryCraftProcessCategory:
+      required:
+      - cateProcessCode
+      - processCateName
+      - sortNo
+      type: object
+      properties:
+        cateProcessCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 工序分类code
+        processCateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 工序分类名称
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 父分类code
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        isDel:
+          type: integer
+          description: "分类状态 0 正常 , -1 软删除 (后端过滤)"
+          format: int32
+      description: 工序分类实体
+    ProductOriginMaterialSkuAttrValue:
+      required:
+      - attrValueDevelop
+      - attrValueDisplay
+      type: object
+      properties:
+        materialSkuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 材料sku编码
+        attributeCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 属性编码
+        attrValueDisplay:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 属性显示值
+        attrValueDevelop:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 属性出参值
+        attrName:
+          maxLength: 60
+          minLength: 0
+          type: string
+      description: 原材料SKU属性及内容关联表
+    ProductOriginMaterialSkuStandby:
+      required:
+      - skuCode
+      - standbySkuCode
+      type: object
+      properties:
+        skuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 原材料sku编码
+        standbySkuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 备用SKU编码
+      description: 原材料SKU替代材料1对多关联表
+    ProductOriginMaterialSkuVo:
+      required:
+      - materialSkuName
+      - originMaterialSkuCode
+      type: object
+      properties:
+        originMaterialSkuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 原材料sku编码
+        materialSpuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 材料spu编码
+        materialSkuName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 材料sku名称
+        curStatus:
+          type: integer
+          description: "当前状态 0 启用 , -1 禁用 (前端展示)"
+          format: int32
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        isDel:
+          type: integer
+          description: 是否删除
+          format: int32
+        standbyList:
+          type: array
+          description: 可代替材料
+          items:
+            $ref: '#/components/schemas/ProductOriginMaterialSkuStandby'
+        productOriginMaterialSkuAttrValues:
+          type: array
+          description: sku属性
+          items:
+            $ref: '#/components/schemas/ProductOriginMaterialSkuAttrValue'
+    ProductOriginMaterialSpuVo:
+      required:
+      - materialCateCode
+      - materialSpuName
+      - originMaterialSpuCode
+      type: object
+      properties:
+        originMaterialSpuCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 原材料spu编码
+        materialCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 材料分类编码
+        materialCateName:
+          type: string
+        materialSpuName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 材料spu名称
+        materialSpuUnit:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: 材料spu单位
+        curStatus:
+          type: integer
+          description: "当前状态 0 启用 , -1 禁用 (前端展示)"
+          format: int32
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        isDel:
+          type: integer
+          description: 是否删除
+          format: int32
+        productOriginMaterialSkuVoList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductOriginMaterialSkuVo'
+    ProductOriginMaterialCategory:
+      required:
+      - cateMaterialCode
+      - cateName
+      type: object
+      properties:
+        cateMaterialCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 属性分类编码，插入时请忽略
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 属性分类父编码
+        cateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 分类名称
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        isDel:
+          type: integer
+          description: 是否删除，插入时请忽略
+          format: int32
+      description: 基础属性分类表
+    FactoryWorkshopMachineDto:
+      required:
+      - workshopMachineCate
+      - workshopMachineName
+      - workshopMachineNo
+      - workshopMachineType
+      type: object
+      properties:
+        workshopMachineId:
+          type: integer
+          description: 机器id
+          format: int64
+        workshopMachineNo:
+          maxLength: 255
+          minLength: 0
+          type: string
+          description: 机器编号
+        workshopMachineName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 机器名称
+        workshopMachineCate:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 机器分类
+        workshopMachineCateName:
+          type: string
+        workshopMachineType:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: 纸张类型
+        remark:
+          maxLength: 100
+          minLength: 0
+          type: string
+          description: 备注
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        curStatus:
+          type: integer
+          description: "当前状态 0 启用 , -1 禁用 (前端展示)"
+          format: int32
+        isDel:
+          type: integer
+          description: "分类状态 0 正常 , -1 软删除 (后端过滤)"
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        machineSuitableVo:
+          $ref: '#/components/schemas/FactoryWorkshopMachineSuitableVo'
+        processCodeList:
+          type: array
+          items:
+            type: string
+    FactoryWorkshopMachineSuitableVo:
+      type: object
+      properties:
+        machineSuitableId:
+          type: integer
+          format: int64
+        machineId:
+          type: integer
+          format: int64
+        outputNumEachHour:
+          type: integer
+          format: int32
+        maxUseWidth:
+          type: integer
+          format: int32
+        minUseWidth:
+          type: integer
+          format: int32
+        maxUseLength:
+          type: integer
+          format: int32
+        minUseLength:
+          type: integer
+          format: int32
+        reservedSpaceWidth:
+          type: integer
+          format: int32
+        valueRelList:
+          type: array
+          items:
+            $ref: '#/components/schemas/FactoryWorkshopMachineValueRel'
+        skuCodeList:
+          type: array
+          items:
+            type: string
+    FactoryWorkshopMachineValueRel:
+      type: object
+      properties:
+        machineSuitableId:
+          type: integer
+          format: int64
+        craftProcessCode:
+          type: string
+        attrCode:
+          type: string
+        machineAttrDisplayValue:
+          type: string
+        machineAttrDevelopValue:
+          type: string
+    FactoryWorkshopMachineCategory:
+      required:
+      - cateMachineCode
+      - cateName
+      - isDel
+      - sortNo
+      type: object
+      properties:
+        cateMachineCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 机器分类code
+        cateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 分类名称
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 父分类code
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        isDel:
+          type: integer
+          description: "分类状态 0 正常 , -1 软删除 (后端过滤)"
+          format: int32
+      description: 机器分类实体
+    ProductEffectCraftAttrRel:
+      required:
+      - craftAttrCode
+      - craftAttrDefaultValue
+      - craftAttrName
+      - craftAttrType
+      type: object
+      properties:
+        effectCraftCode:
+          type: string
+        craftAttrCode:
+          type: string
+        craftAttrName:
+          type: string
+        craftAttrType:
+          maxLength: 15
+          minLength: 0
+          type: string
+        craftAttrDefaultValue:
+          type: string
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        effectCraftAttrValue:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEffectCraftAttrValue'
+    ProductEffectCraftAttrValue:
+      required:
+      - attrLimitDevelopValue
+      - attrLimitDisplayValue
+      type: object
+      properties:
+        effectCraftCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        attrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        attrLimitDisplayValue:
+          maxLength: 60
+          minLength: 0
+          type: string
+        attrLimitDevelopValue:
+          maxLength: 60
+          minLength: 0
+          type: string
+        sortNo:
+          maximum: 30
+          minimum: 0
+          type: integer
+          format: int32
+    ProductEffectCraftMutexRelVo:
+      required:
+      - mutexCraftCode
+      type: object
+      properties:
+        effectCraftCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        mutexCraftCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        mutexCraftName:
+          type: string
+    ProductEffectCraftVo:
+      required:
+      - craftCateCode
+      - effectCraftCode
+      - effectCraftName
+      type: object
+      properties:
+        effectCraftCode:
+          type: string
+        effectCraftName:
+          type: string
+        craftCateCode:
+          type: string
+        craftCateName:
+          type: string
+        craftRequired:
+          type: integer
+          format: int32
+        curStatus:
+          type: integer
+          format: int32
+        sortNo:
+          type: integer
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+        attrCode:
+          type: string
+        requiredAttrRel:
+          $ref: '#/components/schemas/ProductEffectCraftAttrRel'
+        effectCraftMutexRels:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEffectCraftMutexRelVo'
+        materialCraftAttrRels:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEffectCraftAttrRel'
+        proprietaryCraftAttrRels:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEffectCraftAttrRel'
+        craftAttrRels:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEffectCraftAttrRel'
+    ProductEffectCraftCategory:
+      required:
+      - cateCraftCode
+      - cateName
+      type: object
+      properties:
+        cateCraftCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        cateName:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+    BasicAttributeLimitModelVo:
+      required:
+      - isDel
+      - limitModelCate
+      - limitModelCode
+      - limitModelDefault
+      - limitModelName
+      - limitModelType
+      type: object
+      properties:
+        limitModelCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 基础属性限制范围模板编码
+        limitModelCate:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 基础属性限制范围模板分类
+        limitModelCateName:
+          type: string
+        limitModelName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 基础属性限制范围模板名称
+        limitModelType:
+          type: string
+          description: 限制范围模板类型
+        limitModelDefault:
+          type: string
+          description: 限制范围模板默认值
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        attrIsMulti:
+          type: integer
+          format: int32
+        remark:
+          maxLength: 100
+          minLength: 0
+          type: string
+        curStatus:
+          type: integer
+          format: int32
+        attrUnit:
+          maxLength: 15
+          minLength: 0
+          type: string
+        isDel:
+          type: integer
+          description: 是否删除
+          format: int32
+        modelLimit:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductBasicAttributeLimitModelValue'
+    ProductBasicAttributeLimitModelValue:
+      required:
+      - attrCode
+      - attrLimitDevelopValue
+      - attrLimitDisplayValue
+      type: object
+      properties:
+        attrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 模板code
+        attrLimitDisplayValue:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 显示值
+        attrLimitDevelopValue:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 出参值
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+      description: 基础属性限制模型取值模型
+    ProductBasicAttributeLimitModelCategory:
+      required:
+      - limitModelCateCode
+      type: object
+      properties:
+        limitModelCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 基础属性限制范围模型分类编码
+        limitModelCateName:
+          type: string
+          description: 基础属性限制范围模型分类名称
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 父分类编码
+        sortNo:
+          type: integer
+          description: 排序
+          format: int32
+        isDel:
+          type: integer
+          description: 是否删除
+          format: int32
+      description: 基础属性限制范围模型分类模型
+    ProductBasicAttributeCategory:
+      required:
+      - cateAttrCode
+      - cateName
+      - isDel
+      - sortNo
+      type: object
+      properties:
+        cateAttrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        parentCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        cateName:
+          maxLength: 60
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+      description: 基础属性分类模型
+    ProductBasicAttributeLimit:
+      required:
+      - attrLimitDevelopValue
+      - attrLimitDisplayValue
+      type: object
+      properties:
+        attrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+        attrLimitDisplayValue:
+          maxLength: 60
+          minLength: 0
+          type: string
+        attrLimitDevelopValue:
+          maxLength: 30
+          minLength: 0
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+      description: 属性值限值范围
+    ProductBasicAttributeVo:
+      required:
+      - attrCateCode
+      - attrCode
+      - attrKeyType
+      - attrName
+      - attrValueDefault
+      type: object
+      properties:
+        attrCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: 属性编码
+        attrName:
+          maxLength: 60
+          minLength: 0
+          type: string
+          description: 属性名称
+        attrCateCode:
+          maxLength: 30
+          minLength: 0
+          type: string
+          description: "分类CODE,不展示"
+        attrUnit:
+          maxLength: 15
+          minLength: 0
+          type: string
+          description: 属性单位
+        attrIsMulti:
+          type: integer
+          description: "是否多选 0: 单选 ,1:多选"
+          format: int32
+        attrKeyType:
+          type: string
+          description: '属性键类型 (关联系统全局配置表 category=1)，前端不展示 '
+        attrValueDefault:
+          type: string
+          description: 属性值默认值
+        remark:
+          type: string
+          description: 备注
+        sortNo:
+          maximum: 127
+          type: integer
+          description: 排序
+          format: int32
+        curStatus:
+          type: integer
+          description: "当前状态 0 启用 , -1 禁用 (前端展示)"
+          format: int32
+        updateVersion:
+          type: integer
+          description: 更新版本号(数据库同步锁)
+          format: int32
+        isDel:
+          type: integer
+          description: "分类状态,前端不展示"
+          format: int32
+        attrCateValue:
+          type: string
+          description: "分类Value,和code对应的value，前端展示value，传入code"
+        attrValueType:
+          type: string
+          description: '属性键类型值 ，用于前端展示 '
+        basicAttributeLimitList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductBasicAttributeLimit'
+      description: 基础属性模型
+    FactoryAddressInfo:
+      type: object
+      properties:
+        factoryAddressId:
+          type: integer
+          format: int64
+        factoryAddressName:
+          type: string
+        addressProvince:
+          type: string
+        addressCity:
+          type: string
+        addressArea:
+          type: string
+        addressPostno:
+          type: string
+        addressDetail:
+          type: string
+        administrator:
+          type: string
+        adminPhone:
+          type: string
+        remark:
+          type: string
+        sortNo:
+          type: integer
+          format: int32
+        curStatus:
+          type: integer
+          format: int32
+        isDel:
+          type: integer
+          format: int32
+        updateVersion:
+          type: integer
+          format: int32
+    SwaggerResource:
+      type: object
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+        swaggerVersion:
+          type: string
+        location:
+          type: string
+          deprecated: true
+    UiConfiguration:
+      type: object
+      properties:
+        deepLinking:
+          type: boolean
+        displayOperationId:
+          type: boolean
+        defaultModelsExpandDepth:
+          type: integer
+          format: int32
+        defaultModelExpandDepth:
+          type: integer
+          format: int32
+        defaultModelRendering:
+          type: string
+          enum:
+          - example
+          - model
+        displayRequestDuration:
+          type: boolean
+        docExpansion:
+          type: string
+          enum:
+          - none
+          - list
+          - full
+        filter:
+          type: object
+        maxDisplayedTags:
+          type: integer
+          format: int32
+        operationsSorter:
+          type: string
+          enum:
+          - alpha
+          - method
+        showExtensions:
+          type: boolean
+        showCommonExtensions:
+          type: boolean
+        tagsSorter:
+          type: string
+          enum:
+          - alpha
+        validatorUrl:
+          type: string
+        supportedSubmitMethods:
+          type: array
+          items:
+            type: string
+        swaggerBaseUiUrl:
+          type: string
+    SecurityConfiguration:
+      type: object
+      properties:
+        apiKey:
+          type: string
+          deprecated: true
+        apiKeyVehicle:
+          type: string
+          deprecated: true
+        apiKeyName:
+          type: string
+          deprecated: true
+        clientId:
+          type: string
+        clientSecret:
+          type: string
+        realm:
+          type: string
+        appName:
+          type: string
+        scopeSeparator:
+          type: string
+        additionalQueryStringParams:
+          type: object
+          additionalProperties:
+            type: object
+        useBasicAuthenticationWithAccessCodeGrant:
+          type: boolean
+        enableCsrfSupport:
+          type: boolean
